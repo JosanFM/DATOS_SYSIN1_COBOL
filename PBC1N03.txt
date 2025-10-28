@@ -1,0 +1,92 @@
+      *----------------------------------------------------------------*00000100
+       IDENTIFICATION DIVISION.                                         00001000
+      *----------------------------------------------------------------*00002000
+       PROGRAM-ID. PBC1N03.                                             00003000
+       AUTHOR. JOSE ANTONIO FERNANDEZ.                                  00004000
+      *                                                                 00005000
+      * Este programa toma datos por SYSIN y saca un listado            00010000
+      *----------------------------------------------------------------*00020000
+       ENVIRONMENT DIVISION.                                            00030000
+      *----------------------------------------------------------------*00040000
+       CONFIGURATION SECTION.                                           00040100
+       INPUT-OUTPUT SECTION.                                            00040200
+       FILE-CONTROL.                                                    00040300
+                                                                        00041000
+      *----------------------------------------------------------------*00050000
+       DATA DIVISION.                                                   00051000
+      *----------------------------------------------------------------*00060000
+       FILE SECTION.                                                    00060100
+       WORKING-STORAGE SECTION.                                         00060200
+       01 WS-CONTANTES.                                                 00060300
+          05 CTE-NOMPGM             PIC X(7)  VALUE 'PBC1N03'.          00060400
+          05 DSP-WILDCARDS          PIC X(28) VALUE ALL '*'.            00060500
+          05 DSP-GUIONES            PIC X(28) VALUE ALL '-'.            00060600
+          05 CTN-5                  PIC 9     VALUE 5.                  00060700
+       01 WS-VARIABLES.                                                 00060800
+          05 TBL-DIAS-SEMANA OCCURS 7 PIC X(10) VALUE SPACES.           00060900
+          05 AUX-SERCH              PIC X(10).                          00061000
+          05 AUX-I                  PIC 9.                              00061100
+          05 AUX-DATE.                                                  00061200
+             10 AUX-YYYY            PIC 9(4).                           00061300
+             10 AUX-MM              PIC 9(2).                           00061400
+             10 AUX-DD              PIC 9(2).                           00061500
+                                                                        00066000
+      *----------------------------------------------------------------*00070000
+       PROCEDURE DIVISION.                                              00071000
+      *----------------------------------------------------------------*00080000
+           PERFORM 1000-INICIO                                          00081000
+           PERFORM 2000-PROCESS                                         00082000
+           PERFORM 3000-END                                             00083000
+           .                                                            00084000
+                                                                        00085000
+      *------------*                                                    00085100
+       1000-INICIO.                                                     00086000
+      *------------*                                                    00086100
+           INITIALIZE  WS-VARIABLES                                     00086200
+           MOVE 1                      TO AUX-I                         00086300
+                                                                        00086600
+           PERFORM INSERTAR-ESPACIOS 5 TIMES                            00086700
+           .                                                            00089000
+                                                                        00090000
+      *------------*                                                    00091000
+       2000-PROCESS.                                                    00100000
+      *------------*                                                    00101000
+           PERFORM 2100-LEER-LISTADO-SYSIN 7 TIMES                      00101100
+           PERFORM 2500-DISPLAY-RESULTS                                 00101300
+           .                                                            00101400
+                                                                        00101500
+       2500-DISPLAY-RESULTS.                                            00101600
+           DISPLAY '  ' DSP-WILDCARDS                                   00101700
+           DISPLAY '  COMIENZA EL PROGRAMA ' CTE-NOMPGM                 00101800
+           DISPLAY '  ' DSP-GUIONES                                     00101900
+                                                                        00102000
+           DISPLAY '       *  ' AUX-DD OF AUX-DATE                      00102100
+                   '/' AUX-MM OF AUX-DATE                               00102200
+                   '/' AUX-YYYY OF AUX-DATE '  *        '               00102300
+                                                                        00102400
+           MOVE 1 TO AUX-I                                              00102500
+           PERFORM UNTIL AUX-I > 7                                      00102600
+              DISPLAY '   ' AUX-I ':' TBL-DIAS-SEMANA(AUX-I)            00102700
+              ADD 1 TO AUX-I                                            00102800
+           END-PERFORM                                                  00102900
+                                                                        00103000
+           DISPLAY '  ' DSP-GUIONES                                     00103100
+           DISPLAY '  FINAL DEL PROGRAMA ' CTE-NOMPGM                   00103200
+           DISPLAY '  ' DSP-WILDCARDS                                   00103300
+           .                                                            00103400
+                                                                        00103500
+       2100-LEER-LISTADO-SYSIN.                                         00103600
+           ACCEPT AUX-DATE FROM DATE YYYYMMDD                           00103700
+           ACCEPT TBL-DIAS-SEMANA(AUX-I)                                00103800
+           ADD 1 TO AUX-I                                               00103900
+           .                                                            00104000
+                                                                        00105000
+       INSERTAR-ESPACIOS.                                               00131100
+           DISPLAY ' '                                                  00131200
+           .                                                            00131400
+                                                                        00131500
+      *------------*                                                    00132000
+       3000-END.                                                        00140000
+      *------------*                                                    00150000
+           STOP RUN.                                                    00172000
+                                                                        00180000
